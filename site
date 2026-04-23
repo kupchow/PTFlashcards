@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flashcard App</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #f4f7fb;
+  text-align: center;
+  padding: 40px;
+}
+
+.card {
+  border: 2px solid #ccc;
+  border-radius: 20px;
+  padding: 40px;
+  cursor: pointer;
+  margin: 20px auto;
+  max-width: 600px;
+  background: white;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+button {
+  padding: 10px 20px;
+  margin: 10px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Flashcard App</h1>
+
+<div class="card" onclick="flipCard()">
+  <div id="cardText">Click to start</div>
+</div>
+
+<button onclick="prevCard()">Previous</button>
+<button onclick="flipCard()">Flip</button>
+<button onclick="nextCard()">Next</button>
+
+<script>
+let deck = [
+  {q:"What is ATP?", a:"Adenosine Triphosphate"},
+  {q:"What is ROM?", a:"Range of Motion"},
+  {q:"What is pH?", a:"Measure of acidity/alkalinity"},
+  {q:"What is CABG?", a:"Coronary Artery Bypass Graft"}
+];
+
+let index = 0;
+let showingAnswer = false;
+
+function render(){
+  document.getElementById("cardText").innerText =
+    showingAnswer ? deck[index].a : deck[index].q;
+}
+
+function flipCard(){
+  showingAnswer = !showingAnswer;
+  render();
+}
+
+function nextCard(){
+  index = (index + 1) % deck.length;
+  showingAnswer = false;
+  render();
+}
+
+function prevCard(){
+  index = (index - 1 + deck.length) % deck.length;
+  showingAnswer = false;
+  render();
+}
+
+render();
+</script>
+
+</body>
+</html>
